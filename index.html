@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="一场 15 轮的一对一访谈，帮你找到做起来轻松、别人却愿意付费的能力，并生成可分享的优势变现地图">
+<title>个人优势变现地图</title>
+<style>
+  :root{
+    --bg:#141210;
+    --card:rgba(255,255,255,.05);
+    --ink:#f2ece1;
+    --ink-soft:rgba(242,236,225,.62);
+    --ink-faint:rgba(242,236,225,.35);
+    --accent:#e3b769;
+    --accent2:#cf7b3a;
+    --accent-soft:rgba(227,183,105,.12);
+    --gold:#e3b769;
+    --line:rgba(255,255,255,.09);
+    --grad:linear-gradient(135deg,#e8bc6e,#cf7b3a);
+    --danger:#e79a8d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#141210;
+    color:var(--ink);
+    display:flex;justify-content:center;
+    line-height:1.6;
+  }
+  #app{
+    width:100%;max-width:480px;min-height:100%;position:relative;
+    background:
+      radial-gradient(700px 420px at 85% -5%, rgba(207,123,58,.14), transparent 70%),
+      radial-gradient(600px 400px at 0% 100%, rgba(227,183,105,.07), transparent 70%),
+      linear-gradient(180deg,#181411,#121010);
+    box-shadow:0 0 60px rgba(0,0,0,.5);
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .home,.quiz,.confirm,.report{animation:fadeUp .45s ease}
+
+  /* ===== 首页 ===== */
+  .home{padding:0 0 40px}
+  .hero{
+    background:linear-gradient(165deg,#241a12 0%,#3a2415 55%,#59331a 120%);
+    color:#f7efe4;
+    padding:56px 28px 44px;
+    border-radius:0 0 32px 32px;
+    position:relative;overflow:hidden;
+    border-bottom:1px solid rgba(227,183,105,.25);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;
+    border-radius:50%;background:radial-gradient(circle,rgba(227,183,105,.25),transparent 70%);
+  }
+  .hero::before{
+    content:"";position:absolute;right:26px;bottom:-56px;width:130px;height:130px;
+    border-radius:50%;border:1px solid rgba(227,183,105,.3);
+  }
+  .hero .tag{
+    display:inline-block;font-size:10.5px;letter-spacing:4px;
+    border:1px solid rgba(227,183,105,.55);border-radius:999px;
+    padding:4px 14px;margin-bottom:20px;color:var(--accent);
+  }
+  .hero h1{
+    font-family:"Songti SC","STSong","SimSun",serif;
+    font-size:36px;line-height:1.35;font-weight:900;letter-spacing:3px;
+  }
+  .hero h1 span{color:var(--accent)}
+  .hero p{margin-top:16px;font-size:13.5px;color:rgba(247,239,228,.75);letter-spacing:.5px}
+  .hero .meta{margin-top:24px;font-size:12px;color:rgba(247,239,228,.6);display:flex;gap:14px;flex-wrap:wrap}
+  .hero .meta span{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 12px}
+  .section{padding:28px 24px 0}
+  .section h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:14px;letter-spacing:1px}
+  .section h2::before{content:"";width:4px;height:16px;background:var(--grad);border-radius:2px}
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dim{
+    background:var(--card);border-radius:16px;padding:15px;border:1px solid var(--line);
+    backdrop-filter:blur(10px);
+  }
+  .dim b{font-size:13.5px;display:block;margin-bottom:4px;letter-spacing:.5px}
+  .dim small{font-size:11.5px;color:var(--ink-soft);line-height:1.5;display:block}
+  .dim .num{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:2px}
+  .talents{display:flex;flex-wrap:wrap;gap:8px}
+  .talent{
+    font-size:12.5px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:7px 15px;color:var(--ink-soft);letter-spacing:1px
+  }
+  .btn{
+    display:block;width:calc(100% - 48px);margin:28px auto 0;
+    background:var(--grad);color:#2a1d0e;border:none;border-radius:16px;
+    font-size:16px;font-weight:800;padding:16px;letter-spacing:3px;
+    box-shadow:0 10px 28px rgba(207,123,58,.35);cursor:pointer;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{
+    background:transparent;color:var(--accent);
+    border:1.5px solid rgba(227,183,105,.5);box-shadow:none;font-weight:600;font-size:14px;padding:12px
+  }
+  .btn.dark{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(10px)}
+  .home-note{text-align:center;font-size:11.5px;color:var(--ink-faint);margin-top:16px}
+
+  /* ===== 访谈页 ===== */
+  .quiz{padding:24px 20px 40px;display:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .topbar .round{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+  .restart{font-size:12px;color:var(--ink-faint);background:none;border:none;text-decoration:underline;cursor:pointer}
+  .progress{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-bottom:26px}
+  .progress i{display:block;height:100%;background:var(--grad);border-radius:3px;transition:width .4s ease;box-shadow:0 0 8px rgba(227,183,105,.5)}
+  .qcard{
+    background:var(--card);border-radius:20px;padding:24px 20px;
+    border:1px solid var(--line);backdrop-filter:blur(14px);
+  }
+  .qlabel{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:3px;margin-bottom:9px}
+  .qtext{font-size:18px;font-weight:800;line-height:1.55;letter-spacing:.5px}
+  .qhint{font-size:12.5px;color:rgba(227,183,105,.8);margin-top:12px;background:var(--accent-soft);border-radius:12px;padding:10px 13px}
+  .chip-hint{font-size:11px;color:var(--ink-faint);margin-top:14px;letter-spacing:.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{
+    font-size:12.5px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink-soft);
+    border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s
+  }
+  .chip.on{
+    background:var(--grad);border-color:transparent;color:#2a1d0e;font-weight:700;
+    box-shadow:0 4px 14px rgba(207,123,58,.35)
+  }
+  textarea{
+    width:100%;margin-top:16px;min-height:120px;border:1px solid var(--line);
+    border-radius:14px;padding:14px;font-size:15px;font-family:inherit;
+    background:rgba(255,255,255,.04);color:var(--ink);resize:vertical;line-height:1.7
+  }
+  textarea::placeholder{color:var(--ink-faint)}
+  textarea:focus{outline:none;border-color:rgba(227,183,105,.55)}
+  .followup{
+    margin-top:12px;background:rgba(227,183,105,.1);border:1px solid rgba(227,183,105,.3);border-radius:12px;
+    padding:12px 14px;font-size:13px;color:#e8c887;display:none
+  }
+  .followup b{color:var(--accent)}
+  .qnav{display:flex;gap:12px;margin-top:6px}
+  .qnav .btn{margin:0;flex:1 1 0;width:auto;min-width:0;max-width:100%;padding:14px;font-size:15px}
+  .btn:disabled{opacity:.35;pointer-events:none}
+  .counter-tip{margin-top:8px;font-size:11px;color:var(--ink-faint);text-align:right}
+
+  /* ===== 确认页 ===== */
+  .confirm{padding:56px 24px;display:none;text-align:center}
+  .confirm .big{font-size:22px;font-weight:800;margin-bottom:12px;letter-spacing:1px}
+  .confirm p{font-size:13.5px;color:var(--ink-soft);margin-bottom:6px}
+
+  /* ===== 报告页 ===== */
+  .report{padding:26px 20px 50px;display:none}
+  .r-hero{
+    background:linear-gradient(165deg,#241a12,#3a2415 55%,#59331a 130%);color:#f7efe4;
+    border-radius:22px;padding:30px 24px;margin-bottom:20px;position:relative;overflow:hidden;
+    border:1px solid rgba(227,183,105,.3);
+  }
+  .r-hero::after{content:"";position:absolute;right:-36px;bottom:-36px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(227,183,105,.22),transparent 70%)}
+  .r-hero .r-tag{font-size:10px;letter-spacing:4px;color:var(--accent);margin-bottom:10px}
+  .r-hero h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:27px;font-weight:900;letter-spacing:2px}
+  .r-hero p{font-size:12.5px;color:rgba(247,239,228,.72);margin-top:10px}
+  .r-block{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px 18px;margin-bottom:16px;backdrop-filter:blur(12px)
+  }
+  .r-block h2{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:14px;letter-spacing:1px}
+  .r-block h2 .idx{
+    width:23px;height:23px;border-radius:8px;background:var(--grad);color:#2a1d0e;
+    font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none
+  }
+  .adv{margin-bottom:15px;padding-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .adv:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .adv b{font-size:14.5px;color:var(--accent)}
+  .adv p{font-size:13px;color:var(--ink-soft);margin-top:3px}
+  .adv .evi{
+    margin-top:8px;font-size:12px;background:rgba(255,255,255,.04);border-left:2px solid var(--gold);
+    padding:9px 11px;color:var(--ink-soft);border-radius:0 10px 10px 0
+  }
+  .talent-box{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .talent-main{background:var(--grad);color:#2a1d0e;font-size:13px;border-radius:10px;padding:8px 15px;font-weight:800}
+  .talent-sub{background:var(--accent-soft);color:var(--accent);font-size:13px;border-radius:10px;padding:8px 15px;font-weight:700}
+  .drain{background:rgba(224,90,80,.1);border:1px solid rgba(224,90,80,.28);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--danger);margin-top:6px}
+  .skills{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{font-size:12.5px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 13px;color:var(--ink)}
+  .path{margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .path:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .path b{font-size:14.5px}
+  .path .fit{font-size:12.5px;color:var(--ink-soft);margin-top:5px}
+  .path .who{font-size:12px;color:var(--accent);margin-top:5px}
+  .path .price{font-size:12px;color:var(--ink-soft);margin-top:4px}
+  .path:nth-child(1) b::before{content:"★ ";color:var(--accent)}
+  .path b::before{content:"· ";color:var(--accent);font-weight:800}
+  .avoid li{font-size:13px;color:var(--ink-soft);margin-bottom:10px;list-style:none}
+  .avoid b{color:var(--danger)}
+  .week{display:flex;gap:12px;margin-bottom:15px}
+  .week:last-child{margin-bottom:0}
+  .week .w{
+    flex:none;width:56px;text-align:center;background:var(--accent-soft);color:var(--accent);
+    border-radius:11px;padding:7px 0;font-size:12px;font-weight:800
+  }
+  .week .w small{display:block;font-size:10px;font-weight:500;color:var(--accent);opacity:.8}
+  .week .c{font-size:13px;color:var(--ink-soft)}
+  .week .c b{font-size:13.5px;color:var(--ink)}
+  .check-rule{font-size:12px;color:rgba(227,183,105,.85);margin-top:12px;background:var(--accent-soft);border:1px solid rgba(227,183,105,.25);border-radius:12px;padding:12px 14px}
+  .r-actions{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+  .r-actions .btn{margin:0;flex:1 1 40%;font-size:14px;padding:14px}
+  .r-actions .btn.poster{background:var(--grad);color:#2a1d0e;box-shadow:0 8px 22px rgba(207,123,58,.3);font-weight:800}
+  .r-note{text-align:center;font-size:11px;color:var(--ink-faint);margin-top:18px}
+
+  /* ===== 分享海报弹层 ===== */
+  .poster-mask{
+    position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99;
+    display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;
+    backdrop-filter:blur(6px)
+  }
+  .poster-mask img{
+    width:auto;max-width:min(400px,94vw);max-height:64vh;
+    border-radius:14px;box-shadow:0 16px 60px rgba(0,0,0,.7);
+    border:1px solid rgba(227,183,105,.25)
+  }
+  .poster-tip{color:rgba(255,255,255,.85);font-size:13.5px;margin-top:16px}
+  .poster-btns{display:flex;gap:12px;margin-top:14px}
+  .poster-btn{
+    background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;
+    border-radius:999px;padding:10px 28px;font-size:13.5px;cursor:pointer
+  }
+  .poster-btn.solid{background:var(--grad);color:#2a1d0e;border-color:transparent;font-weight:800}
+  .poster-x{
+    position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,.1);border:none;color:#fff;font-size:20px;line-height:1;cursor:pointer
+  }
+
+  /* ===== 轻提示 & 报告生成 loading ===== */
+  .toast{
+    position:fixed;left:50%;bottom:44px;transform:translateX(-50%);
+    background:var(--grad);color:#2a1d0e;padding:11px 22px;border-radius:999px;
+    font-size:13px;font-weight:800;letter-spacing:1px;display:none;z-index:98;
+    box-shadow:0 8px 24px rgba(207,123,58,.4);white-space:nowrap
+  }
+  .loading-mask{
+    position:fixed;inset:0;background:rgba(12,9,6,.94);z-index:97;
+    display:none;flex-direction:column;align-items:center;justify-content:center
+  }
+  .spinner{
+    width:52px;height:52px;border-radius:50%;
+    border:3px solid rgba(227,183,105,.2);border-top-color:var(--accent);
+    animation:spin .9s linear infinite
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading-mask p{margin-top:20px;font-size:13px;color:rgba(242,236,225,.7);letter-spacing:2px}
+  .r-punch{
+    font-family:"Songti SC","STSong","SimSun",serif;font-style:italic;
+    font-size:15px;color:rgba(232,188,135,.92);margin-top:12px;letter-spacing:1px
+  }
+  #radarChart{animation:fadeUp .5s ease .15s backwards}
+
+  @media print{
+    body{background:#fff}
+    #app{max-width:100%;box-shadow:none;background:#fff}
+    .r-actions,.home-note,.poster-mask{display:none!important}
+    .report{display:block!important;animation:none}
+    .r-hero{background:#f6f1e7!important;border:1px solid #ddd;color:#222}
+    .r-hero h1,.r-hero .r-tag{color:#111}
+    .r-hero p{color:#555}
+    .r-block{background:#fff!important;border-color:#ddd!important;backdrop-filter:none;color:#222}
+    .r-block h2,.r-block b,.skill,.week .c b,.path b{color:#222!important}
+    .r-block p,.r-block .fit,.r-block .price,.avoid li,.evi,.week .c{color:#444!important}
+    .idx{background:#c8501e!important;color:#fff!important}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 首页 -->
+  <div class="home" id="home">
+    <div class="hero">
+      <span class="tag">STRENGTH TO INCOME</span>
+      <h1>个人优势<br><span>变现地图</span></h1>
+      <p>一场 15 轮的一对一访谈，帮你找到<br>那些「做起来轻松、别人却愿意付费」的能力</p>
+      <div class="meta"><span>⏱ 约 10 分钟</span><span>📋 15 个问题</span><span>🗺 1 张地图</span></div>
+    </div>
+
+    <div class="section">
+      <h2>分析框架 · 四个维度</h2>
+      <div class="dims">
+        <div class="dim"><span class="num">01</span><b>自然优势</b><small>做起来轻松，又比别人更容易做好的事</small></div>
+        <div class="dim"><span class="num">02</span><b>过往成果</b><small>能证明这些优势的真实经历和结果</small></div>
+        <div class="dim"><span class="num">03</span><b>市场需求</b><small>这些能力对哪些领域、哪些人有价值</small></div>
+        <div class="dim"><span class="num">04</span><b>变现路径</b><small>把优势变成收入的具体方式</small></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>六种工作天赋</h2>
+      <div class="talents">
+        <span class="talent">好奇琢磨</span><span class="talent">提出创意</span><span class="talent">判断评估</span>
+        <span class="talent">激励带动</span><span class="talent">支持补位</span><span class="talent">坚持落地</span>
+      </div>
+    </div>
+
+    <button class="btn" onclick="startQuiz()">开始访谈 →</button>
+    <button class="btn ghost" id="resumeBtn" style="display:none;margin-top:12px;width:calc(100% - 48px)" onclick="resumeQuiz()">继续上次访谈 →</button>
+    <button class="btn ghost" id="lastReportBtn" style="display:none;margin-top:12px;width:calc(100% - 48px)" onclick="viewLastReport()">查看上次生成的报告 →</button>
+    <button class="btn ghost" style="margin-top:12px;width:calc(100% - 48px)" onclick="previewDemo()">👀 先看示例报告（30 秒预览）</button>
+    <p class="home-note">所有内容仅保存在本机，不上传任何服务器</p>
+  </div>
+
+  <!-- 访谈页 -->
+  <div class="quiz" id="quiz">
+    <div class="topbar">
+      <span class="round" id="roundLabel">第 1 问 / 共 15 问</span>
+      <button class="restart" onclick="restart()">重新开始</button>
+    </div>
+    <div class="progress"><i id="progressBar" style="width:0%"></i></div>
+
+    <div class="qcard">
+      <div class="qlabel" id="qTag">访谈 · 第 1 题</div>
+      <div class="qtext" id="qText"></div>
+      <div class="qhint" id="qHint"></div>
+      <div class="chip-hint" id="chipHint" style="display:none">点选贴合你的选项（可多选），也可以在下方补充具体细节</div>
+      <div class="chips" id="chips"></div>
+      <textarea id="answer" placeholder="写下具体的事：什么背景、你做了什么、结果如何？越具体越好"></textarea>
+      <div class="followup" id="followup"></div>
+      <div class="counter-tip" id="counter">0 字</div>
+      <div class="qnav">
+        <button class="btn ghost" id="prevBtn" onclick="prevQ()">上一题</button>
+        <button class="btn dark" onclick="nextQ()">下一题 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认页 -->
+  <div class="confirm" id="confirm">
+    <div class="big">✅ 信息收集完成</div>
+    <p id="confirmDetail"></p>
+    <button class="btn" onclick="genReportWithLoading()">生成我的优势变现地图</button>
+  </div>
+
+  <!-- 报告页 -->
+  <div class="report" id="report"></div>
+
+  <!-- 轻提示 & 报告生成 loading -->
+  <div class="toast" id="toast"></div>
+  <div class="loading-mask" id="loadingMask">
+    <div class="spinner"></div>
+    <p id="loadingText">正在分析你的优势信号…</p>
+  </div>
+
+  <!-- 分享海报弹层 -->
+  <div class="poster-mask" id="posterMask" onclick="if(event.target===this)this.style.display='none'">
+    <button class="poster-x" onclick="$('posterMask').style.display='none'">✕</button>
+    <img id="posterImg" alt="优势变现地图分享海报">
+    <p class="poster-tip">📱 手机长按图片保存到相册</p>
+    <div class="poster-btns">
+      <button class="poster-btn solid" onclick="downloadPoster()">下载 PNG</button>
+      <button class="poster-btn" onclick="$('posterMask').style.display='none'">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 题库 ================= */
+const QUESTIONS = [
+  {tag:"别人眼中的你", q:"别人经常找你帮什么忙？最近一次别人向你求助，是件什么事？",
+   hint:"想一想：同事、朋友、家人最常开口找你的那类事，哪怕你觉得「这很简单」",
+   chips:["帮人解决技术/工具问题","帮人出主意、当参谋","帮人写或改东西","帮人带新人、答疑","帮人组织协调事情"]},
+  {tag:"高光时刻", q:"讲一件你做过的最有成就感的事：当时是什么背景？你具体做了什么？最后结果怎样？",
+   hint:"用「背景 → 我做了什么 → 结果」三段式讲，结果最好有数字或别人的反馈",
+   chips:["独立完成了一个项目/系统","帮公司省了钱或提了效","带出了人或团队","做出了被夸的作品","从 0 到 1 搞定了一件难事"]},
+  {tag:"心流时刻", q:"做什么事的时候，你会忘记时间？最近一次沉浸进去是什么时候、做了多久？",
+   hint:"刷视频、打游戏这类「被动消遣」不算，要找主动投入、做完还有点小得意的事",
+   chips:["写东西/整理表达","钻研技术/工具","做设计/视觉呈现","帮人解决问题","做数据/分析","组织安排事情"]},
+  {tag:"离岗测试", q:"如果明天离开现在的岗位和公司平台，你身上还剩哪些拿得出手的能力？",
+   hint:"排除公司给你的资源、头衔、人脉，只算你自己带得走的东西",
+   chips:["技术/工具能力","写作/表达能力","教学/带人能力","审美/设计眼光","组织/协调能力","别人对我的信任"]},
+  {tag:"消耗识别", q:"有哪些事你其实做得不错，但做久了特别消耗、做完很疲惫？",
+   hint:"这是关键题！「擅长但消耗」≠ 天赋，会用来从报告里排除掉",
+   chips:["重复琐碎的杂活","被迫的社交/应酬","冗长的会议沟通","救火式催进度","写不走心的文档材料"]},
+  {tag:"他人证言", q:"有没有人明确夸过你某方面的能力？TA 当时原话是怎么说的？",
+   hint:"回忆具体的原话，比如「你总能把复杂的事讲明白」这类，比「大家都说我不错」有价值得多",
+   chips:["夸我靠谱，交代的事放心","夸我学东西快","夸我讲得清楚","夸我点子多/有想法","夸我耐心、会带人"]},
+  {tag:"好奇心账本", q:"工作之外，你主动研究过什么东西？当时为什么入迷？",
+   hint:"可以是任何领域：考证、软件、做饭、理财、游戏机制……「主动」是关键词",
+   chips:["软件/效率工具","写作/内容创作","理财/投资","某门手艺","行业方法论","游戏机制/策略"]},
+  {tag:"团队角色", q:"在团队协作里，你最常扮演什么角色？给一个具体例子。",
+   hint:"六种角色对号入座，选一个最像你的",
+   chips:["出点子的","判断拍板的","带动气氛的","补位救火的","盯着落地的","死磕原理的"]},
+  {tag:"判断力验证", q:"说一次你的判断后来被验证是对的：你当时怎么分析的？结果如何？",
+   hint:"比如提前预判了风险、选对了方案、看准了一个人或一个趋势",
+   chips:["预判了项目风险","选对了技术方案","看准了一个人","抓住了趋势/机会"]},
+  {tag:"坚持力验证", q:"你坚持最久的一件有难度的事是什么？坚持了多久、最后做到了什么程度？",
+   hint:"健身、写日记、自学一门技能、维护一个项目都算，重点是「持续 + 有难度」",
+   chips:["健身/运动习惯","写作/记录习惯","自学一门技能","长期维护项目/作品"]},
+  {tag:"自学能力", q:"哪些技能是别人要花钱上课才能学会、而你自己摸索就会了的？",
+   hint:"越具体越好：Excel、剪辑、某个软件、某项手艺……说说你是怎么学会的",
+   chips:["Excel/数据处理","剪辑/设计软件","编程/脚本","写作/表达","某门手艺","某个平台运营"]},
+  {tag:"目标人群", q:"哪一类人或企业的什么问题，让你特别有感觉、忍不住想帮他们解决？",
+   hint:"越具体越好：「刚入行的新人」「不会做报表的小老板」比「所有人」有价值一百倍",
+   chips:["刚入行的新人","遇到瓶颈的同行","小老板/个体店主","想搞副业的职场人","学生/求职者"]},
+  {tag:"付费信号", q:"过去有没有人主动向你请教、求助，甚至问过你「能不能收费帮你做」？",
+   hint:"哪怕只是朋友随口一句「这个能收费卖吧」，也算重要的市场信号",
+   chips:["常有人来请教我","有人让我推荐资源/工具","有人提过付费合作","暂时还没有"]},
+  {tag:"变现偏好", q:"以下变现方式，你能接受哪些？最想先试哪个？",
+   hint:"多选，但心里记一下最想先试的那个",
+   chips:["接单/外包（用时间换钱）","咨询/陪跑（按小时或按次收费）","课程/教程（一份内容卖多次）","数字产品（模板/工具/素材）","社群/会员（持续陪伴式）","自媒体/内容（广告与合作）"]},
+  {tag:"投入盘点", q:"未来 30 天，你每周能稳定投入多少小时做副业验证？预算大概多少？",
+   hint:"诚实评估，宁可低估。每小时的可投入量决定了适合你的验证节奏",
+   chips:["每周 3 小时以内","每周 3–7 小时","每周 7–15 小时","每周 15 小时以上"]}
+];
+
+const GENERIC_WORDS = ["沟通","学习能力","执行力","责任心","态度","比较全面","都可以","随便","不知道","没什么"];
+const MIN_LEN = 15;
+
+/* ================= 状态 ================= */
+let idx = 0;
+let answers = {};        // idx -> text
+let followUpUsed = {};   // idx -> bool
+let roundCount = 1;
+const SAVE_KEY = "strengthMapSession"; // 本机自动存档
+
+const $ = id => document.getElementById(id);
+
+function saveState(){
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({answers, followUpUsed, idx, roundCount}));
+  }catch(e){/* 隐私模式下静默失败 */}
+}
+let savedSession = null;
+try{ savedSession = JSON.parse(localStorage.getItem(SAVE_KEY)); }catch(e){ savedSession = null; }
+function resumeQuiz(){
+  if(!savedSession) return;
+  answers = savedSession.answers || {};
+  followUpUsed = savedSession.followUpUsed || {};
+  idx = savedSession.idx || 0;
+  roundCount = savedSession.roundCount || 1;
+  renderQ(); show("quiz");
+}
+
+/* ================= 页面切换 ================= */
+function show(screen){
+  ["home","quiz","confirm","report"].forEach(s => $(s).style.display = "none");
+  $(screen).style.display = "block";
+  window.scrollTo(0,0);
+}
+
+/* ================= 访谈流程 ================= */
+function startQuiz(){ idx = 0; answers={}; followUpUsed={}; roundCount=1; renderQ(); show("quiz"); }
+function restart(){
+  if(!confirm("重新访谈会清空当前所有回答和已生成的报告，确定吗？")) return;
+  idx=0; answers={}; followUpUsed={}; roundCount=1; try{localStorage.removeItem(SAVE_KEY)}catch(e){}; renderQ(); show("quiz");
+}
+
+function renderQ(){
+  const q = QUESTIONS[idx];
+  $("qTag").textContent = "访谈 · 第 " + (idx+1) + " 题 · " + q.tag;
+  $("qText").textContent = q.q;
+  $("qHint").textContent = "💡 " + q.hint;
+  $("followup").style.display = "none";
+  $("answer").value = answers[idx] || "";
+  $("answer").placeholder = q.chips
+    ? "点选上方选项后，可以在这里补充一个具体例子（谁、什么事、结果）"
+    : "写下具体的事：什么背景、你做了什么、结果如何？越具体越好";
+  updateCounter();
+  $("prevBtn").disabled = idx === 0;
+  $("roundLabel").textContent = "第 " + roundCount + " 轮 · " + (idx+1) + "/" + QUESTIONS.length;
+  $("progressBar").style.width = ((idx) / QUESTIONS.length * 100) + "%";
+  if(idx === 5) showToast("🔥 已完成 5/15，节奏很好");
+  if(idx === 10) showToast("💪 过半了，你的优势地图快成型了");
+
+  // chips
+  const chipBox = $("chips");
+  chipBox.innerHTML = "";
+  $("chipHint").style.display = q.chips ? "block" : "none";
+  if(q.chips){
+    q.chips.forEach(c => {
+      const s = document.createElement("span");
+      s.className = "chip" + (answers[idx+"|chip|"+c] ? " on" : "");
+      s.textContent = c;
+      s.onclick = () => { answers[idx+"|chip|"+c] = !answers[idx+"|chip|"+c]; s.classList.toggle("on"); saveState(); };
+      chipBox.appendChild(s);
+    });
+  }
+}
+
+function updateCounter(){
+  $("counter").textContent = $("answer").value.replace(/\s/g,"").length + " 字";
+}
+
+function nextQ(){
+  answers[idx] = $("answer").value.trim();
+  saveState();
+
+  // 追问逻辑：回答太笼统 且 未追问过
+  const text = answers[idx];
+  const hasChip = Object.keys(answers).some(k => k.startsWith(idx+"|chip|") && answers[k]);
+  const generic = text && GENERIC_WORDS.some(w => text.includes(w) && text.length < 30);
+  if(!followUpUsed[idx] && (!text || text.length < MIN_LEN || generic) && !hasChip){
+    followUpUsed[idx] = true;
+    roundCount++;
+    const fu = $("followup");
+    fu.innerHTML = text
+      ? "<b>追问：</b>这个回答有点笼统，能换个<b>具体的事</b>吗？什么时间、帮谁做了什么、结果如何？一两句话就行。"
+      : "<b>追问：</b>不着急跳过——可以先点选上面的选项，再补一个最近的小例子：<b>谁、什么事、你怎么做的、结果怎样？</b>";
+    fu.style.display = "block";
+    $("answer").focus();
+    return;
+  }
+
+  if(idx < QUESTIONS.length - 1){ idx++; saveState(); renderQ(); }
+  else { $("progressBar").style.width = "100%"; showConfirm(); }
+}
+
+function prevQ(){
+  if(idx > 0){ answers[idx] = $("answer").value.trim(); idx--; saveState(); renderQ(); }
+}
+
+function showConfirm(){
+  const skipped = QUESTIONS.filter((q,i) => !answers[i] || answers[i].length < MIN_LEN).length;
+  $("confirmDetail").innerHTML = skipped === 0
+    ? "15 个问题全部回答完毕，共 " + roundCount + " 轮对话。<br>信息很完整，可以生成报告了。"
+    : "访谈完成，共 " + roundCount + " 轮对话。<br>有 " + skipped + " 个问题回答较少，报告会基于已有信息生成。<br><br><button class='btn ghost' style='width:100%;margin-top:10px' onclick='startQuiz()'>回去补充几题</button>";
+  show("confirm");
+}
+
+/* ================= 分析引擎 ================= */
+const THEMES = {
+  tech:   {name:"技术钻研", words:["代码","开发","程序","bug","技术","软件","工具","自动化","脚本","系统","修","配置","excel","数据处理","编程"], talent:"好奇琢磨"},
+  write:  {name:"表达写作", words:["写","文章","文案","汇报","演讲","讲清楚","表达","内容","公众号","总结","ppt","记录"], talent:"提出创意"},
+  teach:  {name:"教学带人", words:["带新人","培训","教","答疑","讲解","指导","新人","分享","教练","带人"], talent:"激励带动"},
+  design: {name:"审美设计", words:["设计","海报","排版","配色","视觉","审美","美","界面","风格","呈现"], talent:"提出创意"},
+  data:   {name:"数据分析", words:["数据","分析","报表","统计","复盘","数字","看板","研究","投资","理财"], talent:"判断评估"},
+  coord:  {name:"组织协调", words:["组织","协调","安排","项目","推动","对齐","流程","牵头","统筹","活动"], talent:"支持补位"},
+  decide: {name:"判断决策", words:["判断","决策","拍板","评估","风险","选择","预判","方案","趋势","拍板"], talent:"判断评估"},
+  persist:{name:"坚持落地", words:["坚持","落地","执行","盯","推进","做完","每天","打卡","一年","三年","习惯"], talent:"坚持落地"},
+  care:   {name:"共情支持", words:["倾听","安慰","陪伴","情绪","理解","帮","支持","信任"], talent:"支持补位"}
+};
+
+const DIRECTIONS = {
+  tech:  {dir:"技术接单与效率小工具", fit:"你钻研技术是自驱的，交付稳定、问题定位快，这是外包市场最稀缺的信任感。", who:"中小企业、个体店主、需要内部工具的业务团队", price:"单价高、复购强：小工具 500–5000 元/单，维护费月付"},
+  write: {dir:"垂直领域内容创作 / 文案服务", fit:"你能把复杂的事讲明白（有他人证言背书），内容能力可以一份投入卖多次。", who:"有产品但不会讲的商家、知识博主、需要专业内容的机构", price:"代写 200–800 元/篇；自己的账号跑通后接广告与合作"},
+  teach: {dir:"技能陪跑 / 1v1 咨询", fit:"你有真实踩坑经验，且别人已主动找你答疑——这是现成的付费咨询雏形。", who:"你所在领域的新人和转型者（第 12 题里写的那群人）", price:"99–399 元/小时；陪跑营 599–1999 元/期"},
+  design:{dir:"信息图 / 海报 / 模板产品", fit:"你有审美且对风格有判断力，设计可以沉淀为「做一次、卖无数次」的模板。", who:"做课程、做活动、做自媒体的个人和小团队", price:"单张 200–1000 元；模板包 29–99 元持续售卖"},
+  data:  {dir:"数据分析服务 / 报表模板", fit:"你的判断建立在数据上（有被验证的案例），这是中小企业老板最愿意付费的能力。", who:"看不懂数据的小老板、需要汇报模板的职场人", price:"按次 300–2000 元；模板 19–99 元"},
+  coord: {dir:"活动/项目统筹服务", fit:"你习惯补位和统筹（团队角色题的答案），这类「把事情安排明白」的能力非常适合按项目收费。", who:"社群主理人、小型活动主办方、远程团队", price:"按项目 1000–8000 元；长期顾问月费"},
+  persist:{dir:"长期陪伴式社群 / 打卡营", fit:"你能坚持做难的事（坚持力验证题），这类人格魅力本身就是社群产品的核心竞争力。", who:"想改变但坚持不下来的人（学习、健身、技能）", price:"99–365 元/年；打卡营 199–599 元/期"},
+  care:  {dir:"倾听陪伴 / 职业困惑咨询", fit:"别人愿意向你倾诉，说明你有天然的信任感，适合轻咨询类变现。", who:"职场迷茫期的人、需要第三方视角的朋友", price:"88–299 元/次"}
+};
+
+const AVOIDS = [
+  {t:"「擅长但很消耗」的事", r:"第 5 题你写的那些事：能做好 ≠ 天赋，长期做会掏空你，变现也难以持续。"},
+  {t:"纯执行型、可被 AI/外包轻易替代的活", r:"你的优势在「琢磨、判断、带人」这类人的能力上，纯计件执行会把你的单价压到最低。"},
+  {t:"完全依赖原平台资源的项目", r:"第 4 题的离岗测试筛掉了它们——离开平台就失效的「能力」，不是你自己的资产。"}
+];
+
+function analyze(){
+  const all = QUESTIONS.map((q,i) => (answers[i]||"") + " " + Object.keys(answers).filter(k=>k.startsWith(i+"|chip|")&&answers[k]).join(" ")).join(" \n ").toLowerCase();
+  const raw = {};
+  for(const key in THEMES){
+    raw[key] = 0;
+    THEMES[key].words.forEach(w => { if(all.includes(w)) raw[key] += 1; });
+  }
+  const ranked = Object.entries(raw).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).map(x=>x[0]);
+  return {
+    ranked: ranked.length ? ranked.slice(0,3) : ["teach","write","coord"],
+    raw
+  };
+}
+
+/* ================= 雷达图 & 金句 ================= */
+const TALENT_ORDER = ["好奇琢磨","提出创意","判断评估","激励带动","支持补位","坚持落地"];
+const PUNCH = {
+  "好奇琢磨":"好奇心是你最深的护城河",
+  "提出创意":"别人看到问题，你看到可能",
+  "判断评估":"在混乱中看清方向的本事",
+  "激励带动":"有你在，事情总会动起来",
+  "支持补位":"最让人放心的那块拼图",
+  "坚持落地":"把「想做」变成「做到」"
+};
+
+/* 业内惯例：雷达图适度夸张呈现（峰值放大、低谷压缩），观感更鲜明 */
+function boostRadar(arr){
+  const max = Math.max(...arr), min = Math.min(...arr);
+  return arr.map(v => {
+    let x = v;
+    if(v === max) x = Math.min(100, v * 1.12);
+    if(v === min && max !== min) x = Math.max(8, v * 0.85);
+    return Math.round(x);
+  });
+}
+
+function drawRadarOn(ctx, cx, cy, r, values, labels, labelFont){
+  const n = labels.length;
+  const angle = i => -Math.PI/2 + i * 2 * Math.PI / n;
+  ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1;
+  [1,.66,.33].forEach(k => {
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const x = cx + Math.cos(angle(i))*r*k, y = cy + Math.sin(angle(i))*r*k;
+      i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+    }
+    ctx.closePath(); ctx.stroke();
+  });
+  for(let i=0;i<n;i++){
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.lineTo(cx + Math.cos(angle(i))*r, cy + Math.sin(angle(i))*r);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  values.forEach((v,i) => {
+    const rr = r * Math.min(v,100) / 100;
+    const x = cx + Math.cos(angle(i))*rr, y = cy + Math.sin(angle(i))*rr;
+    i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = "rgba(227,183,105,.3)"; ctx.fill();
+  ctx.strokeStyle = "#e3b769"; ctx.lineWidth = 2; ctx.stroke();
+  values.forEach((v,i) => {
+    const rr = r * Math.min(v,100) / 100;
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(angle(i))*rr, cy + Math.sin(angle(i))*rr, 3, 0, Math.PI*2);
+    ctx.fillStyle = "#e8bc6e"; ctx.fill();
+  });
+  ctx.fillStyle = "rgba(242,236,225,.85)"; ctx.font = labelFont; ctx.textAlign = "center";
+  labels.forEach((lb,i) => {
+    ctx.fillText(lb, cx + Math.cos(angle(i))*(r+18), cy + Math.sin(angle(i))*(r+18) + 5);
+  });
+  ctx.textAlign = "left";
+}
+
+function drawReportRadar(){
+  const cv = $("radarChart"); if(!cv || !reportData) return;
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = "rgba(255,255,255,.04)";
+  roundRectPath(ctx,0,0,W,H,18); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.1)"; ctx.lineWidth = 1; ctx.stroke();
+  drawRadarOn(ctx, W/2, H/2 + 4, 105, reportData.talentScores.map(t => t.v), TALENT_ORDER, '13px "PingFang SC",sans-serif');
+}
+
+let toastTimer = null;
+function showToast(msg){
+  const t = $("toast");
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.display = "none", 2200);
+}
+
+/* 报告生成的"仪式感"：转场 loading */
+function genReportWithLoading(){
+  $("loadingMask").style.display = "flex";
+  const texts = ["正在汇总访谈信号…","正在匹配你的工作天赋…","正在生成变现方向…"];
+  let i = 0;
+  $("loadingText").textContent = texts[0];
+  const timer = setInterval(() => { i = (i+1) % texts.length; $("loadingText").textContent = texts[i]; }, 550);
+  setTimeout(() => {
+    clearInterval(timer);
+    $("loadingMask").style.display = "none";
+    genReport();
+  }, 1700);
+}
+
+/* 回看上次生成的报告 */
+function viewLastReport(){
+  if(!savedSession) return;
+  answers = savedSession.answers || {};
+  followUpUsed = savedSession.followUpUsed || {};
+  idx = savedSession.idx || 0;
+  roundCount = savedSession.roundCount || 1;
+  genReportWithLoading();
+}
+
+/* 示例报告预览：用一组完整示例答案直接出报告，方便先看效果 */
+const DEMO_ANSWERS = {
+  0:"经常有同事找我排查线上问题和配置环境，朋友也让我帮忙修电脑、装软件、推荐效率工具",
+  1:"去年独立把部门的报表流程自动化了，原来每周人工做 3 小时的活现在 10 分钟跑完，主管在群里公开表扬",
+  2:"钻研新工具的时候一坐就是四五个小时，上周研究自动化脚本忘了时间",
+  3:"技术能力、快速上手新工具的能力、把复杂问题讲清楚的表达能力，这些走到哪都带得走",
+  4:"写不走心的周报和应付式文档特别消耗，重复琐碎的对齐会议也让我很累",
+  5:"主管说过「交代给你的事我从来不用盯」，同事都说我学东西特别快",
+  6:"业余研究效率工具和自动化脚本，还研究过个人理财，喜欢把方法论整理成笔记",
+  7:"我通常是那个出点子的人，上次团建方案大家僵住，我提了三个替代方案被采纳",
+  8:"去年预判某供应商会涨价，提前建议囤了一批货，后来果然涨了 15%，帮公司省了不少",
+  9:"坚持健身三年，每周四练，从零基础到现在能做 10 个标准引体向上",
+  10:"Excel 函数和数据透视表是自己摸索会的，还自学了剪映和基础 Python 脚本",
+  11:"刚入行的新人最让我有感觉，他们踩的坑我都踩过，很想帮他们少走弯路",
+  12:"常有朋友来请教我职业选择，还有人问过我能不能收费帮忙改简历",
+  13:"咨询/陪跑（按小时或按次收费）",
+  14:"每周能稳定投入 5 小时左右"
+};
+function previewDemo(){
+  const hasProgress = savedSession && !savedSession.finished
+    && (savedSession.idx > 0 || Object.keys(savedSession.answers||{}).length > 0);
+  if(hasProgress && !confirm("演示会用示例答案覆盖当前访谈进度，确定继续吗？")) return;
+  answers = {...DEMO_ANSWERS};
+  answers["13|chip|咨询/陪跑（按小时或按次收费）"] = true;
+  answers["13|chip|数字产品（模板/工具/素材）"] = true;
+  followUpUsed = {}; idx = 14; roundCount = 18;
+  genReportWithLoading();
+}
+
+function cut(s, n){ s = (s||"").replace(/\s+/g," ").trim(); return s.length>n ? s.slice(0,n)+"…" : s; }
+
+function pickEvidence(idxs, keywords){
+  for(const i of idxs){
+    const t = answers[i]||"";
+    if(t.length >= MIN_LEN && keywords.some(k=>t.toLowerCase().includes(k))) return cut(t,70);
+  }
+  for(const i of idxs){ if((answers[i]||"").length >= MIN_LEN) return cut(answers[i],70); }
+  return null;
+}
+
+/* ================= 生成报告 ================= */
+function genReport(){
+  const {ranked: themes, raw: rawScores} = analyze();
+  const drainText = answers[4] || "";
+
+  // 核心优势：取前 3 个主题，配证据
+  const advNames = {tech:"把复杂问题拆解、钻研到底的能力", write:"把复杂的事讲明白的表达能力", teach:"带人上手、答疑解惑的能力", design:"对美和风格的敏感度与判断", data:"用数据说话、从数字里看出问题的能力", coord:"把混乱的事情安排得井井有条的能力", decide:"在不确定中做出靠谱判断的能力", persist:"定下目标就坚持到结果的执行力", care:"让人信任、愿意向你倾诉的亲和力"};
+  const eviMap = {tech:[6,0,1,10], write:[0,1,5,6], teach:[0,5,7,1], design:[6,1,5], data:[8,6,1], coord:[7,0,9,1], decide:[8,1,7], persist:[9,1,10], care:[0,5,11]};
+  const kwMap = {tech:["技术","工具","问题","代码","修"], write:["写","讲","表达","文章","汇报"], teach:["带","教","答疑","新人"], design:["设计","海报","审美","排"], data:["数据","分析","复盘"], coord:["协调","组织","安排","推"], decide:["判断","评估","方案"], persist:["坚持","每天","年"], care:["帮","聊","倾诉","安慰"]};
+
+  let advHtml = "";
+  themes.slice(0,3).forEach(k => {
+    const evi = pickEvidence(eviMap[k] || [0,1], kwMap[k] || []);
+    advHtml += `<div class="adv"><b>${advNames[k]}</b><p>对应天赋：<b style="color:var(--accent)">${THEMES[k].talent}</b> · 属于「${THEMES[k].name}」型优势</p>${evi ? `<div class="evi">📎 你的证据：「${evi}」</div>` : `<div class="evi">📎 建议：回去补充第 1/2 题的具体事例，让证据更硬</div>`}</div>`;
+  });
+
+  // 天赋类型（六维聚合计分）
+  const talentAgg = {};
+  for(const k in THEMES){ const t = THEMES[k].talent; talentAgg[t] = (talentAgg[t]||0) + (rawScores[k]||0); }
+  const talentRanked = Object.entries(talentAgg).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const mainT = talentRanked[0] || "好奇琢磨";
+  const subT = talentRanked[1] || "支持补位";
+  const maxAgg = Math.max(...Object.values(talentAgg), 1);
+  const talentScores = boostRadar(TALENT_ORDER.map(n => Math.round(18 + 82*((talentAgg[n]||0)/maxAgg))));
+  const punch = PUNCH[mainT] || "";
+  const talentDesc = {"好奇琢磨":"遇到不懂的东西会忍不住拆开看个究竟，自学能力是你的底层引擎","提出创意":"看到问题脑子里会自动冒出「还可以这样」的新方案","判断评估":"你擅长在信息不全时做出靠谱判断，别人遇到拿不准的事会问你","激励带动":"你能把人的劲头带起来，有你在场事情就更容易推动","支持补位":"哪里缺人你补哪里，是团队里最被信任的「隐形支柱」","坚持落地":"你说要做的事会真的做完，这种确定性本身就是稀缺品"};
+  const drainHtml = drainText.length > 5
+    ? `<div class="drain">⚠️ 最消耗你的环节：<b>${cut(drainText, 60)}</b>。<br>变现方向请刻意避开以这些事为主业的路径，或把它们外包/自动化掉。</div>`
+    : `<div class="drain">⚠️ 你还没填第 5 题（擅长但消耗的事）。建议回去补上——这是排除错误方向的关键信息。</div>`;
+
+  // 可迁移技能
+  const skillPool = {
+    tech:["问题定位与排查","快速上手新工具/新技术","把手动流程自动化","跨系统整合信息"],
+    write:["结构化表达","把专业内容讲给外行听","书面汇报与文案","观点提炼"],
+    teach:["任务拆解与讲解","耐心答疑","经验萃取成方法","带新人上手"],
+    design:["视觉呈现","风格把控","信息可视化","模板化沉淀"],
+    data:["数据整理与清洗","从数字到结论的分析","汇报看板搭建","复盘方法论"],
+    coord:["多任务排期","跨人协调与对齐","流程设计","风险预判与补位"],
+    decide:["信息收集与权衡","方案评估","独立判断","复盘验证"],
+    persist:["长期目标管理","习惯养成","延迟满足","把大目标拆成日计划"],
+    care:["倾听与提问","建立信任","换位思考","安抚与鼓励"]
+  };
+  const skills = [...new Set(themes.flatMap(k=>skillPool[k]))].slice(0,8);
+  const skillHtml = skills.map(s=>`<span class="skill">${s}</span>`).join("");
+
+  // 方向（3-5 个）
+  const dirKeys = themes.slice(0,4).map(k=>DIRECTIONS[k]);
+  const dirHtml = dirKeys.map((d,i)=>`
+    <div class="path"><b>方向${i+1}：${d.dir}${i===0?"（首发验证）":""}</b>
+      <div class="fit">为什么适合你：${d.fit}</div>
+      <div class="who">🎯 谁会买单：${d.who}</div>
+      <div class="price">💰 参考定价：${d.price}</div>
+    </div>`).join("");
+
+  // 30 天计划
+  const first = dirKeys[0];
+  const plan = `
+    <div class="week"><div class="w">第1周<small>定位</small></div><div class="c"><b>把方向说清楚。</b>用一句话写下来「我帮<b>${cut(answers[11],20) || "我所在领域的新人"}</b>解决<b>${cut(first.dir,15)}</b>的问题」，发给 5 个朋友看，收集他们的第一反应。</div></div>
+    <div class="week"><div class="w">第2周<small>最小作品</small></div><div class="c"><b>做一个可展示的东西。</b>不追求完美：一份案例、一篇干货、一个模板、一次免费咨询记录，能发给别人看就行。</div></div>
+    <div class="week"><div class="w">第3周<small>首次接触</small></div><div class="c"><b>找 3–5 个真实用户。</b>从第 13 题里那些主动找过你的人开始，免费或低价（≤99 元）服务一次，拿到真实反馈。</div></div>
+    <div class="week"><div class="w">第4周<small>定价验证</small></div><div class="c"><b>收第一笔钱。</b>哪怕 50 元——「有人愿意付费」和「朋友夸你」是两种完全不同的验证。复盘迭代下一轮。</div></div>
+    <div class="check-rule">✅ 行得通的信号：第 4 周至少 1 人主动付费，且你做完不觉得消耗。<br>❌ 行不通的信号：持续找不到 3 个真实需求方，或交付过程让你想起第 5 题写的消耗感——果断换下一个方向。</div>`;
+
+  const avoidHtml = AVOIDS.map(a=>`<li><b>排除：${a.t}</b><br>${a.r}</li>`).join("");
+
+  $("report").innerHTML = `
+    <div class="r-hero">
+      <div class="r-tag">PERSONAL STRENGTH MAP</div>
+      <h1>个人优势变现地图</h1>
+      <p>基于 ${roundCount} 轮访谈生成 · ${new Date().toLocaleDateString("zh-CN")}<br>天赋主线：${mainT} × ${subT}</p>
+      <div class="r-punch">“${punch}”</div>
+    </div>
+
+    <div class="r-block"><h2><span class="idx">1</span>核心优势（附证据）</h2>${advHtml}</div>
+
+    <div class="r-block"><h2><span class="idx">2</span>你的工作天赋类型</h2>
+      <div class="talent-box"><span class="talent-main">主天赋：${mainT}</span><span class="talent-sub">次天赋：${subT}</span></div>
+      <p style="font-size:13px;color:var(--ink-soft)">${talentDesc[mainT]||""}</p>
+      <canvas id="radarChart" width="420" height="350" style="width:100%;max-width:340px;display:block;margin:10px auto 2px"></canvas>
+      ${drainHtml}
+    </div>
+
+    <div class="r-block"><h2><span class="idx">3</span>可迁移技能清单</h2><div class="skills">${skillHtml}</div></div>
+
+    <div class="r-block"><h2><span class="idx">4</span>值得探索的方向</h2>${dirHtml}</div>
+
+    <div class="r-block"><h2><span class="idx">5</span>需要排除的方向</h2><ul class="avoid">${avoidHtml}</ul></div>
+
+    <div class="r-block"><h2><span class="idx">6</span>30 天小成本验证计划</h2>${plan}</div>
+
+    <div class="r-actions">
+      <button class="btn poster" onclick="genPoster()">📱 生成分享海报</button>
+      <button class="btn dark" onclick="window.print()">保存 / 导出 PDF</button>
+      <button class="btn ghost" onclick="copyReport()">复制报告文本</button>
+      <button class="btn ghost" onclick="toggleEdit(this)">✏️ 编辑报告</button>
+      <button class="btn ghost" onclick="restart()">重新访谈</button>
+    </div>
+    <p class="r-note">报告基于关键词分析 + 你的原话生成，建议结合真实反馈持续修正</p>`;
+
+  // 缓存核心数据，供分享海报绘制
+  reportData = {
+    rounds: roundCount,
+    date: new Date().toLocaleDateString("zh-CN"),
+    mainT, subT, punch,
+    advs: themes.slice(0,3).map(k => ({name: advNames[k], talent: THEMES[k].talent})),
+    dirs: themes.slice(0,4).map(k => DIRECTIONS[k].dir),
+    talentScores: TALENT_ORDER.map((n,i) => ({name:n, v: talentScores[i]}))
+  };
+
+  show("report");
+  drawReportRadar();
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({answers, followUpUsed, idx, roundCount, finished:true}));
+  }catch(e){}
+}
+
+/* ================= 分享海报（Canvas 绘制，无外部依赖） ================= */
+let reportData = null;
+
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function genPoster(){
+  if(!reportData) return;
+  const W = 1080, H = 1920;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const F = (w,s) => `${w} ${s}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif`;
+  const FS = (w,s) => `${w} ${s}px "Songti SC","STSong","SimSun","PingFang SC",serif`;
+
+  // 背景渐变 + 装饰圆
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#31261d"); g.addColorStop(.55,"#4a3220"); g.addColorStop(1,"#6b3d1c");
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = "rgba(242,181,107,.13)";
+  ctx.beginPath(); ctx.arc(W-60,240,190,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = "rgba(247,239,228,.22)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(130,H-300,160,0,Math.PI*2); ctx.stroke();
+
+  // 标题区
+  ctx.fillStyle = "#f2b56b"; ctx.font = F(700,26);
+  try{ ctx.letterSpacing = "6px"; }catch(e){}
+  ctx.fillText("PERSONAL STRENGTH MAP",80,150);
+  try{ ctx.letterSpacing = "0px"; }catch(e){}
+  ctx.fillStyle = "#f7efe4"; ctx.font = FS(900,96);
+  ctx.fillText("个人优势变现地图",80,272);
+  ctx.fillStyle = "rgba(247,239,228,.72)"; ctx.font = F(400,30);
+  ctx.fillText(`基于 ${reportData.rounds} 轮访谈生成 · ${reportData.date}`,80,340);
+  ctx.fillStyle = "#f2b56b"; ctx.font = F(600,34);
+  ctx.fillText(`天赋主线：${reportData.mainT} × ${reportData.subT}`,80,400);
+  if(reportData.punch){
+    ctx.fillStyle = "rgba(232,188,135,.88)";
+    ctx.font = "italic 300 30px 'Songti SC','STSong',serif";
+    ctx.fillText(`“${reportData.punch}”`,80,458);
+  }
+
+  // 六维天赋雷达
+  drawRadarOn(ctx, 852, 470, 112, reportData.talentScores.map(t => t.v), TALENT_ORDER, '22px "PingFang SC",sans-serif');
+
+  ctx.strokeStyle = "rgba(242,181,107,.45)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(80,620); ctx.lineTo(W-80,620); ctx.stroke();
+
+  // 内容面板
+  ctx.fillStyle = "rgba(255,255,255,.06)";
+  roundRectPath(ctx,60,660,W-120,840,28); ctx.fill();
+
+  let y = 720;
+  ctx.fillStyle = "#f2b56b"; ctx.font = F(800,34);
+  ctx.fillText("◆ 核心优势",110,y);
+  y += 70;
+  reportData.advs.forEach((a,i) => {
+    ctx.fillStyle = "rgba(247,239,228,.5)"; ctx.font = F(700,44);
+    ctx.fillText(`0${i+1}`,110,y);
+    ctx.fillStyle = "rgba(247,239,228,.95)"; ctx.font = F(700,40);
+    ctx.fillText(a.name,200,y);
+    ctx.fillStyle = "rgba(247,239,228,.5)"; ctx.font = F(400,27);
+    ctx.fillText(`对应天赋 · ${a.talent}`,200,y+46);
+    y += 118;
+  });
+
+  y += 36;
+  ctx.fillStyle = "#f2b56b"; ctx.font = F(800,34);
+  ctx.fillText("◆ 值得探索的方向",110,y);
+  y += 70;
+  reportData.dirs.slice(0,3).forEach((d,i) => {
+    ctx.fillStyle = "rgba(247,239,228,.92)"; ctx.font = F(700,38);
+    ctx.fillText(`${["①","②","③"][i]}  ${d}`,110,y);
+    y += 76;
+  });
+
+  // 底部
+  ctx.strokeStyle = "rgba(242,181,107,.45)";
+  ctx.beginPath(); ctx.moveTo(80,H-200); ctx.lineTo(W-80,H-200); ctx.stroke();
+  const slogan = "一场 10 分钟的访谈，找到你被低估的能力";
+  ctx.fillStyle = "rgba(247,239,228,.85)"; ctx.font = F(600,32);
+  ctx.fillText(slogan,(W - ctx.measureText(slogan).width)/2,H-130);
+
+  // 展示弹层
+  $("posterImg").src = cv.toDataURL("image/png");
+  $("posterMask").style.display = "flex";
+}
+
+function downloadPoster(){
+  const a = document.createElement("a");
+  a.href = $("posterImg").src;
+  a.download = "个人优势变现地图.png";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* 报告编辑模式：直接点文字即可修改 */
+function toggleEdit(btn){
+  const blocks = document.querySelectorAll("#report .r-block, #report .r-hero");
+  const editing = blocks.length && blocks[0].isContentEditable;
+  blocks.forEach(b => b.contentEditable = !editing);
+  btn.textContent = editing ? "✏️ 编辑报告" : "✅ 完成编辑";
+}
+
+/* 复制报告纯文本 */
+function copyReport(){
+  const text = document.getElementById("report").innerText;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => alert("报告已复制到剪贴板，可直接粘贴到备忘录/微信"))
+      .catch(() => fallbackCopy(text));
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); alert("报告已复制到剪贴板"); }
+  catch(e){ alert("复制失败，请长按报告手动选择复制"); }
+  document.body.removeChild(ta);
+}
+
+$("answer").addEventListener("input", () => { updateCounter(); saveState(); });
+window.addEventListener("beforeunload", saveState);
+
+/* 首页：检测到本机存档时显示「继续访谈」 */
+if(savedSession){
+  const answeredN = QUESTIONS.filter((q,i) => (savedSession.answers||{})[i] && savedSession.answers[i].length >= MIN_LEN).length;
+  const started = savedSession.idx > 0 || Object.keys(savedSession.answers||{}).length > 0;
+  if(started && !savedSession.finished){
+    $("resumeBtn").style.display = "block";
+    $("resumeBtn").textContent = "继续上次访谈（已答 " + Math.max(answeredN, savedSession.idx) + "/15）→";
+  }
+  if(savedSession.finished){
+    $("lastReportBtn").style.display = "block";
+  }
+}
+
+show("home");
+</script>
+</body>
+</html>
